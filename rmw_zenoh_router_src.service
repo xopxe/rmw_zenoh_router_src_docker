@@ -1,0 +1,23 @@
+[Unit]
+Description=Zenoh-RMW Router (built from source)
+After=docker.service network-online.target
+Requires=docker.service
+Wants=network-online.target
+# Only one router can listen on port 7447: starting this one stops the apt based one
+Conflicts=rmw_zenoh_router.service
+
+[Service]
+Type=exec
+Restart=on-failure
+RestartSec=5
+ExecStartPre=-/usr/bin/docker rm -f %n
+ExecStart=/usr/bin/docker run --init \
+  --network=host --ipc=host \
+  -v /home/xopxe/workspace/rmw_zenoh_router_src_docker/zenoh_router_config.json5:/rmw_zenoh_router/zenoh_router_config.json5:ro \
+  --name %n --rm \
+  rmw_zenoh_router_src:jazzy
+ExecStop=/usr/bin/docker stop %n
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target
