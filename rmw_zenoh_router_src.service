@@ -17,7 +17,7 @@ ExecStart=/usr/bin/docker run --init \
   --name %n --rm \
   rmw_zenoh_router_src:jazzy
 ExecStop=/usr/bin/docker stop %n
-TimeoutStopSec=10
+TimeoutStopSec=15
 
 [Install]
 WantedBy=multi-user.target
